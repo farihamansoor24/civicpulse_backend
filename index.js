@@ -14,9 +14,7 @@ app.use(express.json());
 app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/", (req, res) => {
-  res.send("Welcome to the Civic Issue and Maintenance Board API");
-});
+
 
 // Routes
 app.use("/api/auth", authRouter);
@@ -38,6 +36,9 @@ const startServer = async () => {
   }
 };
 
+app.get("/", (req, res) => {
+  res.send("Welcome to the Civic Issue and Maintenance Board API");
+});
 startServer();
 
 export default app;
