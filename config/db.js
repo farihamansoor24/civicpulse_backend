@@ -5,12 +5,12 @@ const connectDB = async () => {
     return;
   }
 
-  if (!process.env.MONGO_URI) {
-    throw new Error("MONGO_URI environment variable is missing");
+  if (!process.env.MONGO_DB_URI) {
+    throw new Error("MONGO_DB_URI environment variable is missing");
   }
 
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
+    await mongoose.connect(process.env.MONGO_DB_URI, {
       serverSelectionTimeoutMS: 10000,
     });
     console.log("MongoDB Atlas connected");
