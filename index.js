@@ -19,7 +19,9 @@ app.use("/api/issues", issueRouter);
 const startServer = async () => {
   await connectDB();
   await ensureDefaultAdmin();
-
+app.get("/", (req, res) => {
+  res.send("Welcome to the Civic Issue and Maintenance Board API");
+});
   const PORT = process.env.PORT || 5000;
  if(process.env.NODE_ENV !== "production"){
     app.listen(PORT, () => {
